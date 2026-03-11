@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Portfolio — Ethical Intelligence in Action</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--ink:#1a2e35;--paper:#f9f7f1;--acid:#2c8da9;--ember:#1a6a82;--slate:#1a3a47;--mist:#7a9faa;--line:rgba(44,141,169,0.15);--card-bg:#ffffff;--teal:#2c8da9;--teal-light:rgba(44,141,169,0.1);--teal-mid:rgba(44,141,169,0.25);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 4vw;background:rgba(249,247,241,0.97);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:0.06em;color:var(--ink);}
+.nav-logo span{color:var(--teal);}
+.nav-links{display:flex;gap:1.8rem;list-style:none;font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;}
+.nav-links a{color:var(--mist);text-decoration:none;transition:color 0.2s;text-transform:uppercase;}
+.nav-links a:hover{color:var(--teal);}
+.nav-cta{background:var(--teal);color:#fff;padding:0.55rem 1.3rem;font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-decoration:none;transition:background 0.2s;}
+.nav-cta:hover{background:var(--ember);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--ink);}
+.mobile-nav{display:none;position:fixed;top:64px;left:0;right:0;background:rgba(249,247,241,0.99);z-index:99;flex-direction:column;padding:1rem 4vw 1.5rem;gap:1rem;border-bottom:1px solid var(--line);}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{font-family:'Space Mono',monospace;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:0.5rem 0;border-bottom:1px solid var(--line);}
+
+/* TICKER */
+.ticker-wrap{overflow:hidden;background:var(--teal);padding:0.55rem 0;white-space:nowrap;margin-top:64px;}
+.ticker{display:inline-block;animation:ticker 30s linear infinite;}
+.ticker span{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:#fff;padding:0 2rem;}
+.ticker span::after{content:'✦';margin-left:2rem;}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1.1fr 0.9fr;align-items:center;padding:5rem 4vw 4rem;position:relative;overflow:hidden;gap:3rem;}
+.hero-bg-grid{display:none;}
+.hero-accent{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(44,141,169,0.12) 0%,transparent 70%);top:-120px;right:-120px;pointer-events:none;}
+.hero-accent2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(44,141,169,0.07) 0%,transparent 70%);bottom:-80px;left:-80px;pointer-events:none;}
+.hero-left{position:relative;z-index:2;}
+.hero-eyebrow{font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal);margin-bottom:1rem;display:flex;align-items:center;gap:0.8rem;}
+.hero-eyebrow::before{content:'';display:block;width:28px;height:2px;background:var(--teal);}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.2rem,7vw,6.5rem);line-height:0.92;letter-spacing:0.02em;margin-bottom:1.4rem;}
+h1 .accent{color:var(--teal);}
+h1 .tag{display:inline-block;background:var(--teal);color:#fff;padding:0 0.2em;transform:rotate(-1.5deg);position:relative;top:-0.05em;}
+.hero-bio{font-size:1rem;color:#3a4a52;max-width:500px;margin-bottom:2rem;line-height:1.8;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:2rem;}
+.chip{padding:0.3rem 0.85rem;border:1px solid var(--teal);font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;transition:background 0.2s,color 0.2s;cursor:default;color:var(--teal);}
+.chip:hover,.chip.filled{background:var(--teal);color:#fff;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{background:var(--teal);color:#fff;padding:0.9rem 2rem;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.1em;text-decoration:none;transition:background 0.2s,transform 0.15s;display:inline-block;border:none;cursor:pointer;}
+.btn-primary:hover{background:var(--ember);transform:translateY(-2px);}
+.btn-ghost{border:2px solid var(--teal);color:var(--teal);padding:0.9rem 2rem;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.1em;text-decoration:none;transition:all 0.2s;display:inline-block;}
+.btn-ghost:hover{background:var(--teal);color:#fff;}
+.hero-right{position:relative;z-index:2;display:flex;flex-direction:column;gap:1.2rem;}
+.hero-card{background:var(--slate);color:#fff;padding:2rem;position:relative;}
+.hero-card::before{content:'';position:absolute;top:-7px;left:-7px;right:7px;bottom:7px;border:2px solid var(--teal);z-index:-1;}
+.card-badge{display:inline-block;background:var(--teal);color:#fff;font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.15em;padding:0.28rem 0.65rem;margin-bottom:1rem;}
+.card-name{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:0.04em;margin-bottom:0.25rem;}
+.card-title{font-size:0.75rem;color:var(--mist);line-height:1.5;margin-bottom:1.2rem;font-family:'Space Mono',monospace;}
+.card-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.08);margin-bottom:1.2rem;}
+.stat-box{padding:0.85rem;background:var(--slate);}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--teal);line-height:1;}
+.stat-label{font-size:0.58rem;color:var(--mist);font-family:'Space Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;margin-top:0.15rem;}
+.card-cert{display:flex;align-items:center;gap:0.7rem;padding:0.7rem;background:rgba(44,141,169,0.1);border-left:2px solid var(--teal);}
+.cert-icon{font-size:1.2rem;}
+.cert-text{font-size:0.7rem;color:var(--mist);line-height:1.4;}
+.cert-text strong{color:var(--teal);display:block;font-size:0.72rem;}
+
+/* SECTIONS */
+section{padding:5rem 4vw;}
+.section-label{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--line);}
+h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,4.5vw,4rem);letter-spacing:0.02em;line-height:1;margin-bottom:0.8rem;}
+.lead{font-size:1rem;color:#4a5a62;max-width:600px;margin-bottom:2.5rem;line-height:1.8;}
+
+/* PILLARS */
+#pillars{background:var(--slate);color:var(--paper);}
+#pillars .section-label{color:var(--teal);}
+#pillars .section-label::after{background:rgba(255,255,255,0.1);}
+#pillars h2{color:#fff;}
+#pillars .lead{color:var(--mist);}
+.pillars-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);}
+.pillar{background:var(--slate);padding:2.2rem;position:relative;overflow:hidden;transition:background 0.3s;}
+.pillar:hover{background:#1f434f;}
+.pillar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform 0.4s ease;}
+.pillar:hover::after{transform:scaleX(1);}
+.pillar-icon{font-size:2rem;margin-bottom:1rem;}
+.pillar h3{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.04em;color:#fff;margin-bottom:0.7rem;}
+.pillar p{font-size:0.85rem;color:var(--mist);line-height:1.7;}
+.pillar-tag{display:inline-block;margin-top:1rem;padding:0.2rem 0.55rem;background:rgba(44,141,169,0.15);border:1px solid rgba(44,141,169,0.4);color:var(--teal);font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;}
+
+/* TOOLKIT */
+#toolkit{background:var(--paper);}
+.toolkit-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;}
+.toolkit-group h4{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--teal);margin-bottom:0.9rem;padding-bottom:0.5rem;border-bottom:1px solid var(--line);}
+.toolkit-group ul{list-style:none;display:flex;flex-direction:column;gap:0.45rem;}
+.toolkit-group li{font-size:0.88rem;color:#3a4a52;display:flex;align-items:center;gap:0.55rem;}
+.toolkit-group li::before{content:'→';color:#fff;font-size:0.75rem;background:var(--teal);padding:0.05rem 0.28rem;flex-shrink:0;}
+
+/* PROJECTS */
+#projects{background:#eef6f9;}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:2rem;}
+.project-card{background:var(--card-bg);border:1px solid rgba(44,141,169,0.18);overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;}
+.project-card:hover{transform:translateY(-5px);box-shadow:0 20px 60px rgba(44,141,169,0.13);}
+.project-header{padding:1.5rem 1.6rem;border-bottom:1px solid rgba(44,141,169,0.12);position:relative;}
+.project-number{position:absolute;top:1rem;right:1.3rem;font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:rgba(44,141,169,0.09);line-height:1;}
+.project-cat{font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--teal);margin-bottom:0.5rem;}
+.project-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:0.03em;line-height:1.1;max-width:280px;}
+
+/* GALLERY */
+.project-gallery{position:relative;overflow:hidden;height:210px;background:#ddeef4;}
+.gallery-track{display:flex;height:100%;transition:transform 0.45s ease;}
+.gallery-slide{min-width:100%;height:100%;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.gallery-slide img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;}
+.gallery-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.6rem;background:linear-gradient(135deg,#c8e6f0 0%,#b0d8e8 100%);border-bottom:3px solid var(--teal);}
+.ph-icon{font-size:3rem;}
+.ph-text{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;color:var(--slate);text-transform:uppercase;font-weight:700;}
+.ph-hint{font-size:0.62rem;color:var(--teal);background:rgba(44,141,169,0.12);padding:0.2rem 0.6rem;border:1px dashed var(--teal);}
+.upload-badge{position:absolute;top:0.65rem;left:0.65rem;background:var(--teal);color:#fff;font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.08em;padding:0.22rem 0.55rem;z-index:5;font-weight:700;}
+.gallery-nav{position:absolute;bottom:0.7rem;right:0.7rem;display:flex;gap:0.35rem;z-index:10;}
+.gallery-nav button{background:var(--teal);border:none;color:#fff;width:30px;height:30px;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s;font-weight:700;}
+.gallery-nav button:hover{background:var(--slate);}
+.gallery-dots{position:absolute;bottom:0.75rem;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:10;}
+.gdot{width:7px;height:7px;border-radius:50%;background:rgba(44,141,169,0.3);transition:background 0.25s;}
+.gdot.active{background:var(--teal);}
+.slide-counter{position:absolute;top:0.65rem;right:0.65rem;font-family:'Space Mono',monospace;font-size:0.55rem;background:var(--teal);color:#fff;padding:0.2rem 0.5rem;letter-spacing:0.08em;z-index:5;}
+
+.project-body{padding:1.3rem 1.6rem;}
+.project-body p{font-size:0.85rem;color:#4a5a62;line-height:1.7;margin-bottom:1rem;}
+.project-metrics{display:flex;gap:1.3rem;flex-wrap:wrap;margin-bottom:1rem;}
+.metric-val{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--teal);line-height:1;}
+.metric-lbl{font-family:'Space Mono',monospace;font-size:0.58rem;color:var(--mist);letter-spacing:0.08em;text-transform:uppercase;}
+.project-tags{display:flex;flex-wrap:wrap;gap:0.35rem;}
+.project-tags span{padding:0.18rem 0.55rem;background:var(--teal);color:#fff;font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.06em;}
+
+/* CERTIFICATES */
+#certs{background:var(--paper);}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.5rem;}
+.cert-card{background:var(--card-bg);border:1px solid rgba(44,141,169,0.18);overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;}
+.cert-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(44,141,169,0.1);}
+.cert-img-wrap{height:158px;background:var(--slate);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:zoom-in;}
+.cert-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s;}
+.cert-img-wrap:hover img{transform:scale(1.04);}
+.cert-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;width:100%;height:100%;background:linear-gradient(135deg,#1a3a47,#1f4f62);}
+.cp-icon{font-size:2.6rem;}
+.cp-text{font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.12em;color:rgba(44,141,169,0.6);text-transform:uppercase;text-align:center;padding:0 1rem;}
+.cert-ribbon{position:absolute;top:0.6rem;left:0.6rem;background:var(--teal);color:#fff;font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.1em;padding:0.2rem 0.5rem;text-transform:uppercase;font-weight:700;}
+.cert-body{padding:1.1rem 1.3rem;}
+.cert-issuer{font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin-bottom:0.3rem;}
+.cert-body h4{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:0.03em;margin-bottom:0.28rem;line-height:1.15;}
+.cert-date{font-family:'Space Mono',monospace;font-size:0.58rem;color:var(--mist);margin-bottom:0.75rem;}
+.cert-skills{display:flex;flex-wrap:wrap;gap:0.28rem;}
+.cert-skills span{padding:0.15rem 0.48rem;background:#eef6f9;border:1px solid rgba(44,141,169,0.2);font-family:'Space Mono',monospace;font-size:0.53rem;letter-spacing:0.05em;color:var(--ink);}
+.cert-link{display:inline-flex;align-items:center;gap:0.4rem;margin-top:0.75rem;font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(44,141,169,0.3);padding-bottom:0.1rem;transition:color 0.2s,border-color 0.2s;}
+.cert-link:hover{color:var(--ember);border-color:var(--ember);}
+
+/* AI TOOLS SHOWCASE */
+#aitools{background:var(--paper);}
+.aitools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:2rem;}
+.aitool-card{background:var(--card-bg);border:1px solid rgba(44,141,169,0.18);overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;}
+.aitool-card:hover{transform:translateY(-5px);box-shadow:0 20px 60px rgba(44,141,169,0.13);}
+.aitool-gallery{position:relative;overflow:hidden;height:200px;background:#ddeef4;}
+.aitool-gallery .gallery-track{display:flex;height:100%;transition:transform 0.45s ease;}
+.aitool-gallery .gallery-slide{min-width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+.aitool-body{padding:1.3rem 1.6rem;}
+.aitool-cat{font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--teal);margin-bottom:0.4rem;}
+.aitool-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.03em;line-height:1.1;margin-bottom:0.7rem;}
+.aitool-body p{font-size:0.85rem;color:#4a5a62;line-height:1.7;margin-bottom:1rem;}
+.aitool-tools{display:flex;flex-wrap:wrap;gap:0.35rem;}
+.aitool-tools span{padding:0.2rem 0.6rem;background:#eef6f9;border:1px solid rgba(44,141,169,0.25);color:var(--teal);font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.06em;}
+
+/* AI TOOLKIT */
+#aitoolkit{background:var(--slate);color:#fff;}
+#aitoolkit .section-label{color:var(--teal);}
+#aitoolkit .section-label::after{background:rgba(255,255,255,0.1);}
+#aitoolkit h2{color:#fff;}
+#aitoolkit .lead{color:var(--mist);}
+.toolkit-banner{background:rgba(44,141,169,0.08);border:1px solid rgba(44,141,169,0.25);padding:1.3rem 1.8rem;margin-bottom:2.5rem;font-size:0.88rem;color:var(--mist);line-height:1.7;}
+.toolkit-banner strong{color:var(--teal);}
+.aitoolkit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:rgba(255,255,255,0.05);}
+.ait-card{background:var(--slate);padding:1.8rem;border:1px solid rgba(255,255,255,0.05);transition:background 0.3s;}
+.ait-card:hover{background:#1f434f;}
+.ait-icon{font-size:1.8rem;margin-bottom:0.9rem;}
+.ait-card h4{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:0.04em;color:#fff;margin-bottom:0.5rem;}
+.ait-card p{font-size:0.82rem;color:var(--mist);line-height:1.65;}
+
+/* MISSION */
+#mission{background:var(--teal);color:#fff;text-align:center;padding:5rem 4vw;}
+#mission blockquote{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,4.5vw,3.6rem);letter-spacing:0.02em;line-height:1.1;max-width:860px;margin:0 auto 1.5rem;}
+#mission cite{font-family:'Space Mono',monospace;font-size:0.75rem;letter-spacing:0.15em;opacity:0.75;font-style:normal;}
+
+/* CONTACT */
+#contact{background:var(--paper);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.contact-info h3{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;margin-bottom:0.9rem;}
+.contact-info p{font-size:0.92rem;color:#4a5a62;line-height:1.8;margin-bottom:1.8rem;}
+.contact-links{display:flex;flex-direction:column;gap:0.7rem;}
+.contact-link{display:flex;align-items:center;gap:0.8rem;font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--ink);text-decoration:none;padding:0.65rem;border:1px solid rgba(44,141,169,0.25);transition:background 0.2s,border-color 0.2s;}
+.contact-link:hover{background:var(--teal);color:#fff;border-color:var(--teal);}
+.contact-link .link-icon{font-size:1rem;}
+.contact-form{display:flex;flex-direction:column;gap:0.9rem;}
+.contact-form input,.contact-form textarea{background:transparent;border:1px solid rgba(44,141,169,0.25);padding:0.85rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--ink);outline:none;transition:border-color 0.2s;resize:none;}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--teal);}
+.contact-form textarea{height:130px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;}
+#form-status{font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--teal);min-height:1.2rem;}
+
+/* FOOTER */
+footer{background:var(--slate);color:var(--mist);padding:2rem 4vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--teal);letter-spacing:0.06em;}
+footer p{font-size:0.7rem;font-family:'Space Mono',monospace;letter-spacing:0.08em;}
+.footer-socials{display:flex;gap:0.7rem;}
+.footer-socials a{color:var(--mist);text-decoration:none;font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;border:1px solid rgba(255,255,255,0.1);padding:0.32rem 0.65rem;transition:color 0.2s,border-color 0.2s;}
+.footer-socials a:hover{color:var(--teal);border-color:var(--teal);}
+
+/* LIGHTBOX */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.9);align-items:center;justify-content:center;padding:2rem;}
+.modal-overlay.open{display:flex;}
+.modal-box{position:relative;max-width:90vw;max-height:90vh;display:flex;flex-direction:column;align-items:center;gap:0.8rem;}
+.modal-box img{max-width:100%;max-height:80vh;object-fit:contain;display:block;border:2px solid rgba(44,141,169,0.5);}
+.modal-close{position:absolute;top:-2.5rem;right:0;background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer;font-family:'Space Mono',monospace;letter-spacing:0.1em;opacity:0.7;transition:opacity 0.2s;}
+.modal-close:hover{opacity:1;color:var(--teal);}
+.modal-caption{font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--mist);letter-spacing:0.1em;text-align:center;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr;gap:2.5rem;}
+  .hero-right{display:none;}
+  .contact-grid{grid-template-columns:1fr;gap:2rem;}
+  .form-row{grid-template-columns:1fr;}
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+}
+@media(max-width:600px){
+  section{padding:3.5rem 5vw;}
+  .projects-grid,.certs-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AI<span>.</span>Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#pillars">Expertise</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certs">Certificates</a></li>
+    <li><a href="#aitools">AI Tools</a></li>
+    <li><a href="#aitoolkit">AI Toolkit</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#pillars" onclick="closeNav()">Expertise</a>
+  <a href="#projects" onclick="closeNav()">Projects</a>
+  <a href="#certs" onclick="closeNav()">Certificates</a>
+  <a href="#aitools" onclick="closeNav()">AI Tools</a>
+  <a href="#aitoolkit" onclick="closeNav()">AI Toolkit</a>
+  <a href="#contact" onclick="closeNav()">Contact</a>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>AI Workflow Architect</span><span>Certified AI Policy Maker</span><span>Digital Gender Equality Advocate</span><span>Ethical Automation Specialist</span><span>Low-Code Expert</span><span>IT Infrastructure Specialist</span><span>AI Training Facilitator</span>
+    <span>AI Workflow Architect</span><span>Certified AI Policy Maker</span><span>Digital Gender Equality Advocate</span><span>Ethical Automation Specialist</span><span>Low-Code Expert</span><span>IT Infrastructure Specialist</span><span>AI Training Facilitator</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-accent"></div>
+  <div class="hero-accent2"></div>
+  <div class="hero-left reveal">
+    <div class="hero-eyebrow">Available for Consulting · Nairobi & Remote</div>
+    <h1>Ethical<br/><span class="accent">AI</span><br/><span class="tag">in Action</span></h1>
+    <p class="hero-bio">I bridge the gap between technical IT infrastructure and strategic AI implementation. My mission: transform <em>"manual"</em> into <em>"meaningful"</em> — building AI-powered systems that prioritize ethics, transparency, and inclusion. I don't just automate tasks; I build frameworks that ensure the AI revolution is efficient <strong>and</strong> equitable.</p>
+    <div class="hero-chips">
+      <div class="chip filled">AI Policy & Governance</div>
+      <div class="chip">Workflow Automation</div>
+      <div class="chip">AI Training</div>
+      <div class="chip">Digital Equity</div>
+      <div class="chip">n8n · GPT · Claude</div>
+    </div>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-ghost">Start a Conversation</a>
+    </div>
+  </div>
+  <div class="hero-right reveal">
+    <div class="hero-card">
+      <div class="card-badge">// Profile</div>
+      <div class="card-name">AI Workflow<br/>Architect</div>
+      <div class="card-title">IT Specialist · Certified AI Policy Maker<br/>Advocate for Digital Equity & Ethical AI</div>
+      <div class="card-stats">
+        <div class="stat-box"><div class="stat-num">70+</div><div class="stat-label">Users Automated</div></div>
+        <div class="stat-box"><div class="stat-num">£0</div><div class="stat-label">Cost Solutions</div></div>
+        <div class="stat-box"><div class="stat-num">9+</div><div class="stat-label">AI Projects</div></div>
+        <div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">Ethics First</div></div>
+      </div>
+      <div class="card-cert"><div class="cert-icon">🏛️</div><div class="cert-text"><strong>Certified AI Policy Maker</strong>Governing ethical AI deployment at organizational scale</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section id="pillars">
+  <div class="section-label">Core Expertise</div>
+  <h2>Three Pillars<br/>of Practice</h2>
+  <p class="lead">Every engagement I take on sits at the intersection of these disciplines — because real impact requires all three working together.</p>
+  <div class="pillars-grid">
+    <div class="pillar reveal"><div class="pillar-icon">🏗️</div><h3>Intelligent Automation</h3><p>I rethink workflows from an AI-first perspective, building custom agents and internal tools using n8n, Google Apps Script, GPTs, and Claude. I specialize in low-code/no-code platforms that empower teams to reclaim their time and redirect it toward what matters.</p><div class="pillar-tag">n8n · Google Apps Script · GPT · Claude</div></div>
+    <div class="pillar reveal"><div class="pillar-icon">⚖️</div><h3>Ethical Governance & Policy</h3><p>I architect AI usage policies that safeguard data while actively championing Digital Gender Equality. As organizations automate, I ensure we are simultaneously removing bias and building inclusive digital environments where no one is left behind.</p><div class="pillar-tag">AI Policy · Governance Frameworks · Equity Audits</div></div>
+    <div class="pillar reveal"><div class="pillar-icon">🎙️</div><h3>AI Advocacy & Training</h3><p>I lead the shift from "AI-curious" to "AI-competent." From workshop design to hands-on coaching, I create the behavior change needed for true organizational adoption — not just surface-level awareness.</p><div class="pillar-tag">Workshops · Adoption Strategy · Coaching</div></div>
+  </div>
+</section>
+
+<!-- TOOLKIT -->
+<section id="toolkit">
+  <div class="section-label">Technical Stack</div>
+  <h2>Core Technical<br/>Toolkit</h2>
+  <p class="lead">A curated set of tools I deploy to deliver real, measurable outcomes for the organizations I work with.</p>
+  <div class="toolkit-cols reveal">
+    <div class="toolkit-group"><h4>AI & Automation</h4><ul><li>n8n (workflow automation)</li><li>Google Apps Script</li><li>OpenAI / GPT-4o</li><li>Claude (Anthropic)</li><li>Zapier / Make.com</li><li>Custom GPT Agents</li></ul></div>
+    <div class="toolkit-group"><h4>Development & Build</h4><ul><li>Google Workspace Suite</li><li>Airtable / Notion</li><li>HTML / CSS / JS</li><li>Python (scripting)</li><li>API integrations</li><li>Low-code platforms</li></ul></div>
+    <div class="toolkit-group"><h4>AI Governance</h4><ul><li>AI Policy Frameworks</li><li>Risk & Bias Assessments</li><li>Data Ethics Auditing</li><li>Responsible AI Guidelines</li><li>Stakeholder Training</li><li>Gender Equity Reviews</li></ul></div>
+    <div class="toolkit-group"><h4>IT Infrastructure</h4><ul><li>Systems Administration</li><li>IT Support & Helpdesk</li><li>Asset Management</li><li>Cloud Tools (Google/M365)</li><li>User Onboarding Systems</li><li>Ticketing & ITSM</li></ul></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Proven Impact</div>
+  <h2>Projects That<br/>Moved the Needle</h2>
+  <p class="lead">Real solutions built at zero cost, serving real users. Each project card has an image gallery — add your own screenshots to bring them to life. Click any image to expand it.</p>
+  <div class="projects-grid">
+
+    <!-- P1 -->
+    <div class="project-card reveal">
+      <div class="project-header"><div class="project-number">01</div><div class="project-cat">Operations Automation</div><h3>Transport & Meeting Booking System</h3></div>
+      <div class="project-gallery">
+        <div class="upload-badge">📷 Replace with screenshots</div>
+        <div class="slide-counter" id="sc-1">1 / 3</div>
+        <div class="gallery-track" id="track-1">
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">🚌</div><div class="ph-text">Booking Dashboard</div><div class="ph-hint">Add your screenshot here</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">📅</div><div class="ph-text">Calendar & Scheduling</div><div class="ph-hint">Add your screenshot here</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">✅</div><div class="ph-text">Confirmation & Notifications</div><div class="ph-hint">Add your screenshot here</div></div></div>
+        </div>
+        <div class="gallery-dots" id="dots-1"><div class="gdot active"></div><div class="gdot"></div><div class="gdot"></div></div>
+        <div class="gallery-nav"><button onclick="slide('1',-1)">‹</button><button onclick="slide('1',1)">›</button></div>
+      </div>
+      <div class="project-body"><p>End-to-end automated transport and meeting room booking system serving the entire organization. Built on Google Workspace with zero licensing cost, handling requests, approvals, and notifications automatically.</p><div class="project-metrics"><div class="metric"><div class="metric-val">70</div><div class="metric-lbl">Active Users</div></div><div class="metric"><div class="metric-val">£0</div><div class="metric-lbl">Operating Cost</div></div><div class="metric"><div class="metric-val">100%</div><div class="metric-lbl">Automated</div></div></div><div class="project-tags"><span>Google Apps Script</span><span>Automation</span><span>Zero Cost</span></div></div>
+    </div>
+
+    <!-- P2 -->
+    <div class="project-card reveal">
+      <div class="project-header"><div class="project-number">02</div><div class="project-cat">HR Systems</div><h3>Performance Review System</h3></div>
+      <div class="project-gallery">
+        <div class="upload-badge">📷 Replace with screenshots</div>
+        <div class="slide-counter" id="sc-2">1 / 3</div>
+        <div class="gallery-track" id="track-2">
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">📊</div><div class="ph-text">Review Dashboard</div><div class="ph-hint">Add your screenshot here</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">📝</div><div class="ph-text">Assessment Form</div><div class="ph-hint">Add your screenshot here</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">📈</div><div class="ph-text">Analytics & Reporting</div><div class="ph-hint">Add your screenshot here</div></div></div>
+        </div>
+        <div class="gallery-dots" id="dots-2"><div class="gdot active"></div><div class="gdot"></div><div class="gdot"></div></div>
+        <div class="gallery-nav"><button onclick="slide('2',-1)">‹</button><button onclick="slide('2',1)">›</button></div>
+      </div>
+      <div class="project-body"><p>Replaced manual performance review processes with a fully automated, fair, and transparent system. Eliminated human scheduling errors and reduced processing time from weeks to hours.</p><div class="project-metrics"><div class="metric"><div class="metric-val">70</div><div class="metric-lbl">Staff Covered</div></div><div class="metric"><div class="metric-val">£0</div><div class="metric-lbl">Build Cost</div></div><div class="metric"><div class="metric-val">90%</div><div class="metric-lbl">Time Saved</div></div></div><div class="project-tags"><span>Google Workspace</span><span>HR Automation</span><span>Workflow</span></div></div>
+    </div>
+
+    <!-- P3 -->
+    <div class="project-card reveal">
+      <div class="project-header"><div class="project-number">03</div><div class="project-cat">IT Operations</div><h3>Asset Management & Ticketing System</h3></div>
+      <div class="project-gallery">
+        <div class="upload-badge">📷 Replace with screenshots</div>
+        <div class="slide-counter" id="sc-3">1 / 3</div>
+        <div class="gallery-track" id="track-3">
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">🖥️</div><div class="ph-text">Asset Register</div><div class="ph-hint">Add your screenshot here</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">🎫</div><div class="ph-text">Ticketing Interface</div><div class="ph-hint">Add your screenshot here</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">📋</div><div class="ph-text">Audit & Reporting</div><div class="ph-hint">Add your screenshot here</div></div></div>
+        </div>
+        <div class="gallery-dots" id="dots-3"><div class="gdot active"></div><div class="gdot"></div><div class="gdot"></div></div>
+        <div class="gallery-nav"><button onclick="slide('3',-1)">‹</button><button onclick="slide('3',1)">›</button></div>
+      </div>
+      <div class="project-body"><p>Unified asset tracking and IT support ticketing into a single automated platform — improving response times, accountability, and audit readiness with zero additional software spend.</p><div class="project-metrics"><div class="metric"><div class="metric-val">∞</div><div class="metric-lbl">Assets Tracked</div></div><div class="metric"><div class="metric-val">£0</div><div class="metric-lbl">Platform Cost</div></div></div><div class="project-tags"><span>ITSM</span><span>Asset Tracking</span><span>Helpdesk</span></div></div>
+    </div>
+
+    <!-- P4 -->
+    <div class="project-card reveal">
+      <div class="project-header"><div class="project-number">04</div><div class="project-cat">Capacity Building</div><h3>AI Training for NGOs</h3></div>
+      <div class="project-gallery">
+        <div class="upload-badge">📷 Replace with screenshots</div>
+        <div class="slide-counter" id="sc-4">1 / 3</div>
+        <div class="gallery-track" id="track-4">
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">🎓</div><div class="ph-text">Training Session</div><div class="ph-hint">Add your screenshot here</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">📚</div><div class="ph-text">Workshop Materials</div><div class="ph-hint">Add your screenshot here</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">👥</div><div class="ph-text">Participant Engagement</div><div class="ph-hint">Add your screenshot here</div></div></div>
+        </div>
+        <div class="gallery-dots" id="dots-4"><div class="gdot active"></div><div class="gdot"></div><div class="gdot"></div></div>
+        <div class="gallery-nav"><button onclick="slide('4',-1)">‹</button><button onclick="slide('4',1)">›</button></div>
+      </div>
+      <div class="project-body"><p>Designed and delivered end-to-end AI literacy programmes for NGO staff — covering tools, ethics, bias awareness, and practical workflows. Moved teams from "AI-curious" to "AI-competent."</p><div class="project-metrics"><div class="metric"><div class="metric-val">Multi</div><div class="metric-lbl">Cohorts</div></div><div class="metric"><div class="metric-val">100%</div><div class="metric-lbl">Hands-On</div></div></div><div class="project-tags"><span>Training</span><span>NGO</span><span>AI Literacy</span><span>Behaviour Change</span></div></div>
+    </div>
+
+    <!-- P5 -->
+    <div class="project-card reveal">
+      <div class="project-header"><div class="project-number">05</div><div class="project-cat">AI Policy</div><h3>AI Governance & Policy Frameworks</h3></div>
+      <div class="project-gallery">
+        <div class="upload-badge">📷 Replace with screenshots</div>
+        <div class="slide-counter" id="sc-5">1 / 2</div>
+        <div class="gallery-track" id="track-5">
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">🏛️</div><div class="ph-text">Policy Document</div><div class="ph-hint">Add your screenshot here</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">⚖️</div><div class="ph-text">Ethics Framework</div><div class="ph-hint">Add your screenshot here</div></div></div>
+        </div>
+        <div class="gallery-dots" id="dots-5"><div class="gdot active"></div><div class="gdot"></div></div>
+        <div class="gallery-nav"><button onclick="slide('5',-1)">‹</button><button onclick="slide('5',1)">›</button></div>
+      </div>
+      <div class="project-body"><p>Architected comprehensive AI usage policies for organizations navigating responsible adoption — covering data privacy, bias mitigation, gender equity, and staff accountability protocols.</p><div class="project-metrics"><div class="metric"><div class="metric-val">Org</div><div class="metric-lbl">Wide Impact</div></div><div class="metric"><div class="metric-val">100%</div><div class="metric-lbl">Ethics-First</div></div></div><div class="project-tags"><span>Policy</span><span>Governance</span><span>Ethics</span><span>Equity</span></div></div>
+    </div>
+
+    <!-- P6 -->
+    <div class="project-card reveal">
+      <div class="project-header"><div class="project-number">06</div><div class="project-cat">Content & Career</div><h3>AI for Content Creation & Career Development</h3></div>
+      <div class="project-gallery">
+        <div class="upload-badge">📷 Replace with screenshots</div>
+        <div class="slide-counter" id="sc-6">1 / 3</div>
+        <div class="gallery-track" id="track-6">
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">✍️</div><div class="ph-text">Content Pipeline</div><div class="ph-hint">Add your screenshot here</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">📰</div><div class="ph-text">Report Generator</div><div class="ph-hint">Add your screenshot here</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">🚀</div><div class="ph-text">Career Toolkit</div><div class="ph-hint">Add your screenshot here</div></div></div>
+        </div>
+        <div class="gallery-dots" id="dots-6"><div class="gdot active"></div><div class="gdot"></div><div class="gdot"></div></div>
+        <div class="gallery-nav"><button onclick="slide('6',-1)">‹</button><button onclick="slide('6',1)">›</button></div>
+      </div>
+      <div class="project-body"><p>Built AI-powered content pipelines and report generation workflows, and developed a career toolkit helping students and professionals navigate the changing AI landscape — understand it, use it, grow with it.</p><div class="project-metrics"><div class="metric"><div class="metric-val">Live</div><div class="metric-lbl">Workflows</div></div><div class="metric"><div class="metric-val">Real</div><div class="metric-lbl">Outcomes</div></div></div><div class="project-tags"><span>Content AI</span><span>Reports</span><span>Career Tools</span><span>Students</span></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certs">
+  <div class="section-label">Credentials & Learning</div>
+  <h2>Certificates &<br/>Qualifications</h2>
+  <p class="lead">Verified credentials that underpin every engagement. To add your certificate image, replace the placeholder div with an &lt;img&gt; tag pointing to your certificate file or URL.</p>
+  <div class="certs-grid">
+
+    <div class="cert-card reveal">
+      <div class="cert-img-wrap" onclick="openModal(this)">
+        <!-- TO ADD YOUR CERT: replace the div below with <img src="your-cert.jpg" alt="Cert name"> -->
+        <div class="cert-placeholder"><div class="cp-icon">🏛️</div><div class="cp-text">Upload your certificate image here</div></div>
+        <div class="cert-ribbon">Certified</div>
+      </div>
+      <div class="cert-body">
+        <div class="cert-issuer">AI Policy Institute</div>
+        <h4>Certified AI Policy Maker</h4>
+        <div class="cert-date">Issued 2024 · No Expiry</div>
+        <div class="cert-skills"><span>AI Governance</span><span>Policy Frameworks</span><span>Ethics</span><span>Regulation</span></div>
+        <a href="#" class="cert-link">🔗 View Credential</a>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-img-wrap" onclick="openModal(this)">
+        <div class="cert-placeholder"><div class="cp-icon">🤖</div><div class="cp-text">Upload your certificate image here</div></div>
+        <div class="cert-ribbon">Certified</div>
+      </div>
+      <div class="cert-body">
+        <div class="cert-issuer">Your Issuing Body</div>
+        <h4>AI Workflow & Automation Specialist</h4>
+        <div class="cert-date">Issued 2024 · No Expiry</div>
+        <div class="cert-skills"><span>n8n</span><span>Automation</span><span>GPT</span><span>Apps Script</span></div>
+        <a href="#" class="cert-link">🔗 View Credential</a>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-img-wrap" onclick="openModal(this)">
+        <div class="cert-placeholder"><div class="cp-icon">♀️</div><div class="cp-text">Upload your certificate image here</div></div>
+        <div class="cert-ribbon">Advocate</div>
+      </div>
+      <div class="cert-body">
+        <div class="cert-issuer">Your Issuing Body</div>
+        <h4>Digital Gender Equality & Inclusion</h4>
+        <div class="cert-date">Issued 2023</div>
+        <div class="cert-skills"><span>Digital Equity</span><span>Inclusion</span><span>Gender Rights</span></div>
+        <a href="#" class="cert-link">🔗 View Credential</a>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-img-wrap" onclick="openModal(this)">
+        <div class="cert-placeholder"><div class="cp-icon">💻</div><div class="cp-text">Upload your certificate image here</div></div>
+        <div class="cert-ribbon">Certified</div>
+      </div>
+      <div class="cert-body">
+        <div class="cert-issuer">Your Issuing Body</div>
+        <h4>IT Support & Systems Administration</h4>
+        <div class="cert-date">Issued 2022</div>
+        <div class="cert-skills"><span>IT Support</span><span>Systems Admin</span><span>Helpdesk</span></div>
+        <a href="#" class="cert-link">🔗 View Credential</a>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-img-wrap" onclick="openModal(this)">
+        <div class="cert-placeholder"><div class="cp-icon">📋</div><div class="cp-text">Add another certificate here</div></div>
+        <div class="cert-ribbon">Completed</div>
+      </div>
+      <div class="cert-body">
+        <div class="cert-issuer">Your Issuing Body</div>
+        <h4>Add Your Certificate Title</h4>
+        <div class="cert-date">Issued 20XX</div>
+        <div class="cert-skills"><span>Skill 1</span><span>Skill 2</span><span>Skill 3</span></div>
+        <a href="#" class="cert-link">🔗 View Credential</a>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-img-wrap" onclick="openModal(this)">
+        <div class="cert-placeholder"><div class="cp-icon">➕</div><div class="cp-text">Add another certificate here</div></div>
+      </div>
+      <div class="cert-body">
+        <div class="cert-issuer">Your Issuing Body</div>
+        <h4>Add Your Certificate Title</h4>
+        <div class="cert-date">Issued 20XX</div>
+        <div class="cert-skills"><span>Skill 1</span><span>Skill 2</span></div>
+        <a href="#" class="cert-link">🔗 View Credential</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AI TOOLS SHOWCASE -->
+<section id="aitools">
+  <div class="section-label">AI Tools in Practice</div>
+  <h2>AI Tools I Use<br/>& Teach With</h2>
+  <p class="lead">From content creation to systems automation — here are the AI tools I deploy and train organizations on, organized by use case. Each has a gallery to showcase real examples.</p>
+
+  <div class="aitools-grid">
+
+    <!-- CONTENT CREATION -->
+    <div class="aitool-card reveal">
+      <div class="aitool-gallery">
+        <div class="upload-badge">📷 Add Screenshots</div>
+        <div class="slide-counter" id="sc-t1">1 / 3</div>
+        <div class="gallery-track" id="track-t1">
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">✍️</div><div class="ph-text">Content Creation Demo</div><div class="ph-hint">Add your screenshot</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">📄</div><div class="ph-text">Report Generated</div><div class="ph-hint">Add your screenshot</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">🖼️</div><div class="ph-text">Social Media Post</div><div class="ph-hint">Add your screenshot</div></div></div>
+        </div>
+        <div class="gallery-dots" id="dots-t1"><div class="gdot active"></div><div class="gdot"></div><div class="gdot"></div></div>
+        <div class="gallery-nav"><button onclick="slide('t1',-1)">‹</button><button onclick="slide('t1',1)">›</button></div>
+      </div>
+      <div class="aitool-body">
+        <div class="aitool-cat">Content Creation</div>
+        <h3 class="aitool-title">AI for Writing & Reports</h3>
+        <p>Using ChatGPT, Claude, and Gemini to draft proposals, generate reports, create social content, and build communication templates — faster and more consistently than manual writing.</p>
+        <div class="aitool-tools">
+          <span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Canva AI</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SYSTEMS & AUTOMATION -->
+    <div class="aitool-card reveal">
+      <div class="aitool-gallery">
+        <div class="upload-badge">📷 Add Screenshots</div>
+        <div class="slide-counter" id="sc-t2">1 / 3</div>
+        <div class="gallery-track" id="track-t2">
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">⚙️</div><div class="ph-text">n8n Workflow</div><div class="ph-hint">Add your screenshot</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">🔗</div><div class="ph-text">API Integration</div><div class="ph-hint">Add your screenshot</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">🤖</div><div class="ph-text">Automation Flow</div><div class="ph-hint">Add your screenshot</div></div></div>
+        </div>
+        <div class="gallery-dots" id="dots-t2"><div class="gdot active"></div><div class="gdot"></div><div class="gdot"></div></div>
+        <div class="gallery-nav"><button onclick="slide('t2',-1)">‹</button><button onclick="slide('t2',1)">›</button></div>
+      </div>
+      <div class="aitool-body">
+        <div class="aitool-cat">Systems & Automation</div>
+        <h3 class="aitool-title">AI-Powered Workflows</h3>
+        <p>Building end-to-end automated systems using n8n, Google Apps Script, and Zapier. Connecting tools, eliminating manual steps, and creating intelligent pipelines that run themselves.</p>
+        <div class="aitool-tools">
+          <span>n8n</span><span>Google Apps Script</span><span>Zapier</span><span>Make.com</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DATA & ANALYSIS -->
+    <div class="aitool-card reveal">
+      <div class="aitool-gallery">
+        <div class="upload-badge">📷 Add Screenshots</div>
+        <div class="slide-counter" id="sc-t3">1 / 3</div>
+        <div class="gallery-track" id="track-t3">
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">📊</div><div class="ph-text">Data Dashboard</div><div class="ph-hint">Add your screenshot</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">🔍</div><div class="ph-text">Analysis Output</div><div class="ph-hint">Add your screenshot</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">📈</div><div class="ph-text">Insights Chart</div><div class="ph-hint">Add your screenshot</div></div></div>
+        </div>
+        <div class="gallery-dots" id="dots-t3"><div class="gdot active"></div><div class="gdot"></div><div class="gdot"></div></div>
+        <div class="gallery-nav"><button onclick="slide('t3',-1)">‹</button><button onclick="slide('t3',1)">›</button></div>
+      </div>
+      <div class="aitool-body">
+        <div class="aitool-cat">Data & Analysis</div>
+        <h3 class="aitool-title">AI for Data Insights</h3>
+        <p>Turning raw data into clear insights using AI-assisted analysis. From performance data to survey results — helping organizations make faster, evidence-based decisions.</p>
+        <div class="aitool-tools">
+          <span>ChatGPT Advanced Data</span><span>Google Sheets AI</span><span>Notion AI</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI POLICY TOOLS -->
+    <div class="aitool-card reveal">
+      <div class="aitool-gallery">
+        <div class="upload-badge">📷 Add Screenshots</div>
+        <div class="slide-counter" id="sc-t4">1 / 2</div>
+        <div class="gallery-track" id="track-t4">
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">🏛️</div><div class="ph-text">Policy Framework</div><div class="ph-hint">Add your screenshot</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">📜</div><div class="ph-text">Governance Document</div><div class="ph-hint">Add your screenshot</div></div></div>
+        </div>
+        <div class="gallery-dots" id="dots-t4"><div class="gdot active"></div><div class="gdot"></div></div>
+        <div class="gallery-nav"><button onclick="slide('t4',-1)">‹</button><button onclick="slide('t4',1)">›</button></div>
+      </div>
+      <div class="aitool-body">
+        <div class="aitool-cat">AI Policy & Governance</div>
+        <h3 class="aitool-title">Policy & Ethics Tools</h3>
+        <p>Using AI to help draft, review, and maintain AI usage policies. Ensuring organizations stay compliant, ethical, and ahead of emerging regulations — with gender equity built in from the start.</p>
+        <div class="aitool-tools">
+          <span>Claude</span><span>ChatGPT</span><span>Policy Templates</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRAINING TOOLS -->
+    <div class="aitool-card reveal">
+      <div class="aitool-gallery">
+        <div class="upload-badge">📷 Add Screenshots</div>
+        <div class="slide-counter" id="sc-t5">1 / 3</div>
+        <div class="gallery-track" id="track-t5">
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">🎓</div><div class="ph-text">Training Slide</div><div class="ph-hint">Add your screenshot</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">💡</div><div class="ph-text">Workshop Exercise</div><div class="ph-hint">Add your screenshot</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">🧑‍💻</div><div class="ph-text">Hands-on Session</div><div class="ph-hint">Add your screenshot</div></div></div>
+        </div>
+        <div class="gallery-dots" id="dots-t5"><div class="gdot active"></div><div class="gdot"></div><div class="gdot"></div></div>
+        <div class="gallery-nav"><button onclick="slide('t5',-1)">‹</button><button onclick="slide('t5',1)">›</button></div>
+      </div>
+      <div class="aitool-body">
+        <div class="aitool-cat">AI Training</div>
+        <h3 class="aitool-title">Training & Facilitation Tools</h3>
+        <p>AI tools I use to design and deliver workshops — from slide generation and quiz creation to live demonstrations. Making AI education hands-on, practical, and memorable for all levels.</p>
+        <div class="aitool-tools">
+          <span>Gamma AI</span><span>Mentimeter</span><span>Google Slides AI</span><span>Kahoot</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HR & OPERATIONS -->
+    <div class="aitool-card reveal">
+      <div class="aitool-gallery">
+        <div class="upload-badge">📷 Add Screenshots</div>
+        <div class="slide-counter" id="sc-t6">1 / 3</div>
+        <div class="gallery-track" id="track-t6">
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">👥</div><div class="ph-text">HR System View</div><div class="ph-hint">Add your screenshot</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">📅</div><div class="ph-text">Booking System</div><div class="ph-hint">Add your screenshot</div></div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder"><div class="ph-icon">📋</div><div class="ph-text">Operations Dashboard</div><div class="ph-hint">Add your screenshot</div></div></div>
+        </div>
+        <div class="gallery-dots" id="dots-t6"><div class="gdot active"></div><div class="gdot"></div><div class="gdot"></div></div>
+        <div class="gallery-nav"><button onclick="slide('t6',-1)">‹</button><button onclick="slide('t6',1)">›</button></div>
+      </div>
+      <div class="aitool-body">
+        <div class="aitool-cat">HR & Operations</div>
+        <h3 class="aitool-title">AI for HR & Ops Systems</h3>
+        <p>Deploying AI and automation to manage people operations — from performance reviews and onboarding to transport booking and asset tracking. All at zero software cost.</p>
+        <div class="aitool-tools">
+          <span>Google Forms AI</span><span>Apps Script</span><span>Airtable</span><span>Notion</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AI TOOLKIT -->
+<section id="aitoolkit">
+  <div class="section-label">AI Awareness Programme</div>
+  <h2>The AI Toolkit<br/>for Staff & Students</h2>
+  <p class="lead">More than a skills list — a movement. This toolkit equips students and staff with the awareness, vocabulary, and practical skills to thrive as the AI space evolves.</p>
+  <div class="toolkit-banner"><strong>Mission Statement:</strong> The AI landscape is shifting faster than any single training can capture. This toolkit is designed to keep students and staff not just informed, but genuinely empowered — building confident, critical, and ethical relationships with AI tools that will define the next decade of work.</div>
+  <div class="aitoolkit-grid">
+    <div class="ait-card reveal"><div class="ait-icon">🤖</div><h4>Understanding AI Tools</h4><p>Practical introductions to ChatGPT, Claude, Gemini, and specialist tools. What they do, what they can't do, and how to use them responsibly in everyday tasks.</p></div>
+    <div class="ait-card reveal"><div class="ait-icon">🔄</div><h4>Workflow Automation</h4><p>Hands-on walkthroughs of n8n, Zapier, and Google Apps Script — empowering staff to automate repetitive tasks without writing a single line of code.</p></div>
+    <div class="ait-card reveal"><div class="ait-icon">📋</div><h4>AI for Report Writing</h4><p>Training staff to use AI as a writing partner — not a ghostwriter. Techniques for faster, clearer, more consistent reports while maintaining human oversight.</p></div>
+    <div class="ait-card reveal"><div class="ait-icon">⚖️</div><h4>Ethics & Digital Rights</h4><p>Awareness sessions on data privacy, algorithmic bias, and the rights of individuals in an AI-powered world — with a specific focus on gender equity online.</p></div>
+    <div class="ait-card reveal"><div class="ait-icon">🎯</div><h4>AI & Career Navigation</h4><p>Helping students and staff understand which careers AI will transform, which it will create, and how to position themselves for opportunity — not displacement.</p></div>
+    <div class="ait-card reveal"><div class="ait-icon">🏛️</div><h4>AI Policy & Governance</h4><p>Demystifying AI regulation, organizational policy, and governance frameworks — so every team member understands the rules of the road in responsible AI use.</p></div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission">
+  <blockquote>"Apart from automating tasks — I build the frameworks that ensure the AI revolution is both efficient and equitable."</blockquote>
+  <cite>— AI Workflow Architect · Certified AI Policy Maker · Advocate for Digital Gender Equality</cite>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Build Together</div>
+  <h2>Start a<br/>Conversation</h2>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>Available for<br/>Consulting Engagements</h3>
+      <p>Whether your organization needs to implement its first AI workflow, establish a governance framework, train your team, or develop an ethical AI policy — I'm available to consult, build, and guide.</p>
+      <div class="contact-links">
+        <a href="/cdn-cgi/l/email-protection#89f0e6fcfbc9ece4e8e0e5a7eae6e4" class="contact-link"><span class="link-icon">✉️</span> <span class="__cf_email__" data-cfemail="770e18020537121a161e1b5914181a">[email&#160;protected]</span></a>
+        <a href="https://linkedin.com/in/yourprofile" class="contact-link" target="_blank"><span class="link-icon">💼</span> LinkedIn — Connect with me</a>
+        <a href="https://wa.me/yourphone" class="contact-link" target="_blank"><span class="link-icon">💬</span> WhatsApp — Quick chat</a>
+        <a href="#" class="contact-link"><span class="link-icon">📄</span> Download CV / Resume</a>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-row"><input type="text" id="cf-name" placeholder="Your name"/><input type="text" id="cf-org" placeholder="Organization"/></div>
+      <input type="email" id="cf-email" placeholder="Email address"/>
+      <input type="text" id="cf-subject" placeholder="How can I help? (AI Training, Policy, Automation…)"/>
+      <textarea id="cf-msg" placeholder="Tell me more about your needs…"></textarea>
+      <div id="form-status"></div>
+      <button class="btn-primary" onclick="submitForm()" style="width:100%;font-size:1.2rem;border:none;cursor:pointer;">SEND MESSAGE →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AI.Portfolio</div>
+  <p>© 2025 · AI Workflow Architect · Certified AI Policy Maker · Built at Zero Cost</p>
+  <div class="footer-socials">
+    <a href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn</a>
+    <a href="/cdn-cgi/l/email-protection#b2cbddc7c0f2d7dfd3dbde9cd1dddf">Email</a>
+    <a href="#contact">Hire Me</a>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="modal-overlay" id="modal" onclick="closeModalClick(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')">✕ CLOSE</button>
+    <img id="modal-img" src="" alt=""/>
+    <div class="modal-caption" id="modal-caption"></div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// GALLERY
+const state = {};
+function slide(id, dir) {
+  const track = document.getElementById('track-' + id);
+  const dotsEl = document.getElementById('dots-' + id);
+  const counter = document.getElementById('sc-' + id);
+  const count = track.querySelectorAll('.gallery-slide').length;
+  if (!state[id]) state[id] = 0;
+  state[id] = (state[id] + dir + count) % count;
+  track.style.transform = `translateX(-${state[id] * 100}%)`;
+  dotsEl.querySelectorAll('.gdot').forEach((d, i) => d.classList.toggle('active', i === state[id]));
+  if (counter) counter.textContent = `${state[id] + 1} / ${count}`;
+}
+// Auto-play
+['1','2','3','4','5','6','t1','t2','t3','t4','t5','t6'].forEach((id, i) => {
+  setInterval(() => slide(id, 1), 4200 + i * 350);
+});
+
+// LIGHTBOX for certificates
+function openModal(wrap) {
+  const img = wrap.querySelector('img');
+  if (!img) return; // only open if real image exists
+  document.getElementById('modal-img').src = img.src;
+  document.getElementById('modal-caption').textContent = img.alt || '';
+  document.getElementById('modal').classList.add('open');
+}
+// Lightbox for project images
+document.addEventListener('click', e => {
+  const img = e.target.closest('.gallery-slide img');
+  if (img) {
+    document.getElementById('modal-img').src = img.src;
+    document.getElementById('modal-caption').textContent = img.alt || '';
+    document.getElementById('modal').classList.add('open');
+  }
+});
+function closeModalClick(e) {
+  if (e.target === document.getElementById('modal')) {
+    document.getElementById('modal').classList.remove('open');
+  }
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('modal').classList.remove('open');
+});
+
+// MOBILE NAV
+function toggleNav() { document.getElementById('mobile-nav').classList.toggle('open'); }
+function closeNav() { document.getElementById('mobile-nav').classList.remove('open'); }
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), 70 * (i % 5));
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
+
+// CONTACT
+function submitForm() {
+  const n = document.getElementById('cf-name').value.trim();
+  const em = document.getElementById('cf-email').value.trim();
+  const o = document.getElementById('cf-org').value.trim();
+  const s = document.getElementById('cf-subject').value.trim();
+  const m = document.getElementById('cf-msg').value.trim();
+  const st = document.getElementById('form-status');
+  if (!n || !em || !m) { st.textContent = '// Please fill in name, email, and message.'; return; }
+  const body = encodeURIComponent(`Name:
